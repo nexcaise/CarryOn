@@ -1,0 +1,132 @@
+# Carry On (PowerNukkitX port) configuration.
+# Setting names and defaults mirror the Java edition's carryon-common config
+# (see Common/.../CarryConfig.java in this repository) unless noted otherwise.
+
+language: en
+
+settings:
+  # Maximum distance from where blocks and entities can be picked up.
+  max-distance: 2.5
+  # Scale the pickup distance with the player's reach (creative players can
+  # pick up from further away than survival players).
+  scale-distance: true
+  # Max width/height of entities that can be picked up in survival mode.
+  max-entity-width: 1.5
+  max-entity-height: 2.5
+  # Consider entity size relative to the player's scale.
+  relative-player-scale: true
+  # Slowness multipliers applied while carrying.
+  block-slowness-multiplier: 1.0
+  entity-slowness-multiplier: 1.0
+  # Maximum stack limit for entities stacked on top of each other.
+  max-entity-stack-limit: 10
+  # More complex block entities slow the player down more.
+  heavy-tiles: true
+  # Larger entities slow the player down more.
+  heavy-entities: true
+  # Allow all blocks to be picked up, not just blocks with block entity data.
+  pickup-all-blocks: false
+  # Whether blocks and entities slow creative players down when carried.
+  slowness-in-creative: true
+  # Whether hostile mobs can be picked up in survival mode.
+  pickup-hostile-mobs: false
+  # Allow babies to be carried even when the adult mob is blacklisted.
+  allow-babies: false
+  # Use the whitelists instead of the blacklists below.
+  use-whitelist-blocks: false
+  use-whitelist-entities: false
+  use-whitelist-stacking: false
+  # Whether the player can hit blocks and entities while carrying something.
+  hit-while-carrying: false
+  # Whether the player drops the carried object when hit.
+  drop-carried-when-hit: false
+  # Allow entities to be stacked on top of each other.
+  stackable-entities: true
+  # Larger entities cannot be stacked on smaller ones.
+  entity-size-matters-stacking: true
+  # Whether players can be picked up (a survival player cannot pick up a creative player).
+  pickup-players: true
+  # Whether survival players can pick up unbreakable blocks (e.g. bedrock). Creative always can.
+  pickup-unbreakable-blocks: false
+  # PNX adaptation: the Java edition uses a rebindable client keybind (Left Shift by
+  # default). There are no client keybinds on Bedrock, so pickup requires sneaking
+  # instead. Set to false to allow pickup without sneaking.
+  require-sneak-to-pickup: true
+  # Bedrock clients can fire the same interact repeatedly while the button is held.
+  # Ignore further pickup/placement actions for this many server ticks after one
+  # succeeded, so one tap does not immediately place the object back down.
+  action-cooldown-ticks: 8
+  # Show a cosmetic copy of the carried block/entity above the player's head
+  # (the Java edition renders it client-side; a server cannot do that on Bedrock,
+  # so a short-lived display entity is used instead). Set to false for invisible carry.
+  display-entities: true
+
+# Entries are Bedrock identifiers (minecraft:<name>), optionally using '*'
+# wildcards, or '#<tag>' for block tags. Entries without a namespace are
+# treated as minecraft: entries.
+whitelist:
+  allowed-entities: []
+  allowed-blocks: []
+  allowed-stacking: []
+
+blacklist:
+  forbidden-tiles:
+    - minecraft:end_portal
+    - minecraft:end_gateway
+    - minecraft:nether_portal
+    - minecraft:moving_piston
+    - minecraft:piston_arm_collision
+    - minecraft:tall_grass
+    - minecraft:large_fern
+    - minecraft:peony
+    - minecraft:rose_bush
+    - minecraft:lilac
+    - minecraft:sunflower
+    - minecraft:*_bed
+    - minecraft:*_door
+    - minecraft:big_dripleaf_stem
+    - minecraft:lily_pad
+    - minecraft:cake
+    - minecraft:tall_seagrass
+    - minecraft:bedrock
+    - minecraft:command_block
+    - minecraft:chain_command_block
+    - minecraft:repeating_command_block
+    - minecraft:structure_block
+    - minecraft:jigsaw
+    - minecraft:deny
+    - minecraft:allow
+    - minecraft:barrier
+    - minecraft:light_block
+  forbidden-entities:
+    - minecraft:end_crystal
+    - minecraft:ender_dragon
+    - minecraft:wither
+    - minecraft:ghast
+    - minecraft:fireball
+    - minecraft:small_fireball
+    - minecraft:dragon_fireball
+    - minecraft:wither_skull
+    - minecraft:shulker
+    - minecraft:shulker_bullet
+    - minecraft:armor_stand
+    - minecraft:painting
+    - minecraft:item_frame
+    - minecraft:glow_item_frame
+    - minecraft:tnt
+    - minecraft:arrow
+    - minecraft:spectral_arrow
+    - minecraft:trident
+    - minecraft:evoker_fangs
+    - minecraft:leash_knot
+    - minecraft:lightning_bolt
+    - minecraft:falling_block
+    - minecraft:xp_orb
+    - minecraft:item
+    - minecraft:marker
+    - minecraft:block_display
+    - minecraft:item_display
+    - minecraft:text_display
+  forbidden-stacking:
+    - minecraft:horse
+    - minecraft:ender_dragon

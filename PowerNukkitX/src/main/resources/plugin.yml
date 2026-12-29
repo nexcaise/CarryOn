@@ -1,0 +1,22 @@
+# Carry On - PowerNukkitX (Minecraft Bedrock) port
+name: CarryOn
+main: tschipp.carryon.pnx.CarryOnPNXPlugin
+version: "2.13.1-pnx.1"
+api: ["3.0.0"]
+load: POSTWORLD
+authors: ["Tschipp", "PurpliciousCow", "PowerNukkitX port contributors"]
+description: Pick up, carry and place single blocks (with their contents) and entities with empty hands. Sneak + tap/click to pick up, tap/click a block to place.
+website: https://github.com/Tschipp/CarryOn
+prefix: CarryOn
+commands:
+  carryon:
+    description: Carry On commands (debug, clear, place)
+    usage: /carryon <debug|clear|place> [player]
+    permission: carryon.command
+permissions:
+  carryon.command:
+    description: Allows using /carryon debug and /carryon clear on yourself
+    default: true
+  carryon.admin:
+    description: Allows /carryon place and clearing other players' carried object
+    default: op
